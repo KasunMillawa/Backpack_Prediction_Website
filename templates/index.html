@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow-lg p-4">
+            <h1 class="text-center text-primary">Price Prediction </h1>
+            <form action="/" method="POST">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="brand" class="form-label">Brand:</label>
+                        <select id="brand" name="brand" class="form-select" required>
+                            <option value="Adidas">Adidas</option>
+                            <option value="Jansport">Jansport</option>
+                            <option value="Nike">Nike</option>
+                            <option value="Puma">Puma</option>
+                            <option value="Under Armour">Under Armour</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="material" class="form-label">Material:</label>
+                        <select id="material" name="material" class="form-select" required>
+                            <option value="Canvas">Canvas</option>
+                            <option value="Leather">Leather</option>
+                            <option value="Nylon">Nylon</option>
+                            <option value="Polyester">Polyester</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="size" class="form-label">Size:</label>
+                        <select id="size" name="size" class="form-select" required>
+                            <option value="Large">Large</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Small">Small</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="compartments" class="form-label">Compartments:</label>
+                        <input type="number" id="compartments" name="compartments" class="form-control" min="1" max="10" required>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="laptop_compartment" class="form-label">Laptop Compartment:</label>
+                        <select id="laptop_compartment" name="laptop_compartment" class="form-select" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="waterproof" class="form-label">Waterproof:</label>
+                        <select id="waterproof" name="waterproof" class="form-select" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="style" class="form-label">Style:</label>
+                        <select id="style" name="style" class="form-select" required>
+                            <option value="Backpack">Backpack</option>
+                            <option value="Messenger">Messenger</option>
+                            <option value="Tote">Tote</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="color" class="form-label">Color:</label>
+                        <select id="color" name="color" class="form-select" required>
+                            <option value="Black">Black</option>
+                            <option value="Blue">Blue</option>
+                            <option value="Gray">Gray</option>
+                            <option value="Green">Green</option>
+                            <option value="Pink">Pink</option>
+                            <option value="Red">Red</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <label for="weight_capacity" class="form-label">Weight Capacity (kg):</label>
+                        <input type="number" id="weight_capacity" name="weight_capacity" class="form-control" min="5" max="30" step="0.1" required>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Predict</button>
+                </div>
+            </form>
+
+            {% if pred_value %}
+                <div class="alert alert-success mt-4 text-center">
+                    <h2>Predicted Price: {{ pred_value }}</h2>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
